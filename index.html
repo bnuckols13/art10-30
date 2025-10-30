@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridges & Boundaries - Expressive Arts Exploration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --sage-green: #87A878;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --pearl: #F8FAFC;
+            --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-bridge: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --vintage-gold: #D4AF37;
+            --aged-bronze: #8B6F47;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .bg-circle1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-teal);
+            top: -100px;
+            right: -100px;
+        }
+
+        .bg-circle2 {
+            width: 400px;
+            height: 400px;
+            background: var(--soft-purple);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .bg-circle3 {
+            width: 250px;
+            height: 250px;
+            background: var(--warm-rose);
+            top: 50%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-bridge);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-bridge);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-bridge);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Opening Meditation */
+        .meditation-box {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 2px solid rgba(94, 234, 212, 0.3);
+        }
+
+        .meditation-text {
+            color: var(--midnight);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-teal);
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--slate);
+        }
+
+        /* Learning Sections */
+        .learning-card {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.05) 0%, rgba(192, 132, 252, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .learning-card:hover {
+            border-color: var(--primary-teal);
+            transform: translateX(5px);
+        }
+
+        .learning-card h3 {
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .learning-card p {
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .expandable-content.expanded {
+            max-height: 2000px;
+        }
+
+        .expand-indicator {
+            font-size: 0.9rem;
+            color: var(--primary-teal);
+            margin-top: 0.5rem;
+        }
+
+        /* Station Grid */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .station-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .station-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--primary-teal);
+        }
+
+        .station-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .station-title {
+            color: var(--midnight);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .station-subtitle {
+            color: var(--deep-teal);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .station-description {
+            color: var(--slate);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .station-prompts {
+            background: rgba(94, 234, 212, 0.05);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .station-prompts h4 {
+            color: var(--deep-teal);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .station-prompts ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .station-prompts li {
+            color: var(--slate);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .station-prompts li::before {
+            content: '◈';
+            position: absolute;
+            left: 0;
+            color: var(--primary-teal);
+        }
+
+        /* Trading Cards Page */
+        .cards-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modality-filter {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            background: white;
+            border: 2px solid rgba(94, 234, 212, 0.3);
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-teal);
+            transform: scale(1.05);
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-bridge);
+            color: white;
+            border-color: transparent;
+        }
+
+        .trading-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .trading-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .trading-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .trading-card.common {
+            border-color: #87A878;
+        }
+
+        .trading-card.rare {
+            border-color: #C084FC;
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.05) 0%, white 100%);
+        }
+
+        .trading-card.legendary {
+            border-color: #D4AF37;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(253, 164, 175, 0.05) 100%);
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .card-rarity {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-rarity.common {
+            background: #87A878;
+            color: white;
+        }
+
+        .card-rarity.rare {
+            background: #C084FC;
+            color: white;
+        }
+
+        .card-rarity.legendary {
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+            color: #1E293B;
+        }
+
+        .card-symbol {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title {
+            color: var(--midnight);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-modality {
+            color: var(--deep-teal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            color: var(--slate);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .card-practice {
+            background: rgba(94, 234, 212, 0.05);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--slate);
+            line-height: 1.5;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(94, 234, 212, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-bridge);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(94, 234, 212, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(94, 234, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--deep-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(94, 234, 212, 0.1);
+        }
+
+        /* Integration Section */
+        .reflection-prompts {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .reflection-prompts h3 {
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .reflection-prompts ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reflection-prompts li {
+            color: var(--slate);
+            line-height: 2;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .reflection-prompts li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-teal);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .station-grid { grid-template-columns: 1fr; }
+            .trading-cards-grid { grid-template-columns: 1fr; }
+            .nav-pills { flex-direction: column; align-items: stretch; }
+        }
+
+        /* Pulse animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Bridges & Boundaries</h1>
+            <p class="subtitle">Exploring Connection and Autonomy Through Expressive Arts</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">
+                ◉ Opening & Learning
+            </button>
+            <button class="nav-pill" onclick="showPage(1)">
+                ⬡ Seven Stations
+            </button>
+            <button class="nav-pill" onclick="showPage(2)">
+                ✦ Integration
+            </button>
+            <button class="nav-pill" onclick="showPage(3)">
+                ◆ Practice Cards
+            </button>
+        </div>
+
+        <!-- Page 1: Opening & Learning -->
+        <div class="page active" id="page1">
+            <!-- Opening Meditation -->
+            <div class="card">
+                <h2>
+                    <div class="icon">◉</div>
+                    Opening: Arriving at the Threshold
+                </h2>
+                
+                <div class="meditation-box">
+                    <div class="meditation-text">
+                        <p style="margin-bottom: 1rem;">
+                            Find a comfortable position. Close your eyes if that feels safe, or soften your gaze.
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            Take three deep breaths. Notice where your body makes contact with the ground, the chair, the air around you.
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            Imagine yourself standing on a bridge. On one side is the island of <em>you</em> — your solitude, your sovereignty, your separate self. On the other side is the island of <em>other</em> — connection, belonging, intimacy, being witnessed.
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            Notice: Which direction does your body want to lean? Toward connection? Toward solitude? Or are you suspended in the middle, honoring both?
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            There is no right answer. Today we explore both islands and the bridge between them. We explore the truth that we need both — and that needing both is not a problem to solve, but a paradox to dance with.
+                        </p>
+                        <p>
+                            When you're ready, open your eyes. Welcome to today's creative exploration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    "The meeting of two personalities is like the contact of two chemical substances: if there is any reaction, both are transformed." — Carl Jung
+                </div>
+            </div>
+
+            <!-- Learning Section -->
+            <div class="card">
+                <h2>
+                    <div class="icon">◈</div>
+                    Understanding Bridges & Boundaries
+                </h2>
+
+                <div class="learning-card" onclick="toggleExpand(this)">
+                    <h3>⬢ Schopenhauer's Porcupines</h3>
+                    <p>Click to explore this foundational paradox...</p>
+                    <div class="expandable-content">
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            In a cold winter, a group of porcupines huddled together for warmth. But as they drew close, they pricked each other with their quills and had to move apart. Yet when they separated, they grew cold again. So they moved together once more, only to hurt each other again. They repeated this dance over and over — moving together for warmth, moving apart to avoid pain — until they found the optimal distance: close enough for warmth, far enough to avoid most of the quills.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>This is the human condition:</strong> We need closeness to survive and thrive, but intimacy inevitably involves discomfort, vulnerability, and sometimes pain. We hurt each other not out of malice but simply because we have quills — our defenses, our sensitivities, our rough edges.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>The wisdom:</strong> There is no perfect distance. The "right" amount of closeness varies by relationship, by moment, by person. What matters is learning the dance — moving closer when we can bear the pricks, moving back when we need space, always negotiating, always communicating.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>For today:</strong> As you create, ask yourself — where is the warmth I need? Where are my quills? Where are theirs? What is the "optimal distance" I'm discovering?
+                        </p>
+                    </div>
+                    <p class="expand-indicator">▼ Click to expand</p>
+                </div>
+
+                <div class="learning-card" onclick="toggleExpand(this)">
+                    <h3>⟡ The Tensions of Intimacy</h3>
+                    <p>Exploring the paradoxes we navigate...</p>
+                    <div class="expandable-content">
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            Healthy relationships require us to hold multiple truths at once:
+                        </p>
+                        <ul style="margin: 1rem 0; padding-left: 2rem; color: var(--slate); line-height: 2;">
+                            <li><strong>Closeness AND Separateness:</strong> I want to merge with you AND I need to remain myself.</li>
+                            <li><strong>Vulnerability AND Safety:</strong> I want to be known AND I fear being hurt.</li>
+                            <li><strong>Giving AND Receiving:</strong> I want to care for you AND I need to be cared for.</li>
+                            <li><strong>Stability AND Growth:</strong> I want things to stay familiar AND I need things to evolve.</li>
+                            <li><strong>Autonomy AND Dependence:</strong> I am whole on my own AND I am incomplete without connection.</li>
+                        </ul>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>The Problem:</strong> We often try to resolve these tensions by choosing one side. We become overly independent or overly enmeshed. We protect ourselves so thoroughly we can't be touched, or we're so open we lose our boundaries.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>The Practice:</strong> Instead of resolving the paradox, we learn to <em>dance</em> with it. We build bridges that allow movement in both directions. We create boundaries flexible enough to open and close as needed.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>Today's invitation:</strong> Use art to express BOTH sides of the paradox. Don't choose between connection and autonomy — explore what it means to honor both.
+                        </p>
+                    </div>
+                    <p class="expand-indicator">▼ Click to expand</p>
+                </div>
+
+                <div class="learning-card" onclick="toggleExpand(this)">
+                    <h3>△ Process, Not Perfection</h3>
+                    <p>The heart of expressive arts therapy...</p>
+                    <div class="expandable-content">
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            In expressive arts, we are not trying to create museum-worthy pieces. We are not performing for an audience. We are not being graded.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>The goal is the process itself:</strong>
+                        </p>
+                        <ul style="margin: 1rem 0; padding-left: 2rem; color: var(--slate); line-height: 2;">
+                            <li>What do you discover as you create?</li>
+                            <li>What emotions arise as your hands move?</li>
+                            <li>What does your body tell you as you dance, write, or paint?</li>
+                            <li>What surprises you about what emerges?</li>
+                        </ul>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>Permission to be messy:</strong> The most powerful therapeutic work often happens when we let go of control. When we allow the creative process to be ugly, chaotic, unfinished, raw.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>Permission to pass:</strong> You can choose not to share. You can start over. You can sit quietly and witness others. Your boundaries around your creative process are sacred.
+                        </p>
+                        <p style="margin: 1rem 0; color: var(--midnight); line-height: 1.8;">
+                            <strong>The only "rule":</strong> Stay curious. Notice what happens. Trust the process.
+                        </p>
+                        <div style="background: rgba(94, 234, 212, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                            <p style="color: var(--deep-teal); font-weight: 600; font-style: italic;">
+                                "The purpose of art is washing the dust of daily life off our souls." — Pablo Picasso
+                            </p>
+                        </div>
+                    </div>
+                    <p class="expand-indicator">▼ Click to expand</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Seven Stations -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>
+                    <div class="icon">⬡</div>
+                    Seven Creative Stations
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    Choose the station that calls to you. Spend as much time as you need. Let the process guide you.
+                </p>
+
+                <div class="station-grid">
+                    <!-- Station 1: Visual Arts -->
+                    <div class="station-card">
+                        <div class="station-icon">◉</div>
+                        <h3 class="station-title">Visual Arts</h3>
+                        <p class="station-subtitle">Islands & Bridges</p>
+                        <p class="station-description">
+                            Create two islands on your canvas — one representing you, one representing other (a specific person, community, or connection in general). Then build a bridge between them.
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What materials represent connection? What represents boundary?</li>
+                                <li>Is your bridge sturdy? Fragile? Under construction?</li>
+                                <li>What lives on each island? What travels across the bridge?</li>
+                                <li>Is there healthy distance between the islands, or are they too close/far?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 2: Movement & Dance -->
+                    <div class="station-card">
+                        <div class="station-icon">⟡</div>
+                        <h3 class="station-title">Movement & Dance</h3>
+                        <p class="station-subtitle">The Dance of Distance</p>
+                        <p class="station-description">
+                            Embody the porcupine dilemma through movement. Dance your way toward closeness, then away for space. Find the rhythm of connection and separation.
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What does reaching out feel like in your body? What does pulling back feel like?</li>
+                                <li>Where do you feel tension when you get too close? Too far?</li>
+                                <li>Can you dance both need for warmth AND need for space in the same body?</li>
+                                <li>What is your "optimal distance" rhythm?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 3: Music & Sound -->
+                    <div class="station-card">
+                        <div class="station-icon">◈</div>
+                        <h3 class="station-title">Music & Sound</h3>
+                        <p class="station-subtitle">Boundaries as Music</p>
+                        <p class="station-description">
+                            Create two soundscapes — one for connection (harmony, blending) and one for healthy separation (distinct melodies, space between notes). Can they coexist?
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What does your boundary sound like? Is it a wall, or a gentle "not right now"?</li>
+                                <li>What does invitation sound like?</li>
+                                <li>Can two melodies play together while remaining distinct?</li>
+                                <li>What happens to the music when boundaries are crossed?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 4: Writing -->
+                    <div class="station-card">
+                        <div class="station-icon">⬢</div>
+                        <h3 class="station-title">Writing</h3>
+                        <p class="station-subtitle">Letters Across the Bridge</p>
+                        <p class="station-description">
+                            Write two letters: one from the part of you that craves connection, and one from the part that needs solitude. Let them speak to each other.
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What does your reaching-out self want to say?</li>
+                                <li>What does your need-for-space self want to say?</li>
+                                <li>Can these parts negotiate? Find common ground?</li>
+                                <li>Write a third letter from the bridge itself — what wisdom does it hold?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 5: Drama -->
+                    <div class="station-card">
+                        <div class="station-icon">△</div>
+                        <h3 class="station-title">Drama & Performance</h3>
+                        <p class="station-subtitle">The Come Here / Go Away Dance</p>
+                        <p class="station-description">
+                            Enact a scene where two characters (or two parts of one person) navigate the tension between wanting closeness and needing space. Make the invisible visible.
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What would it look like to say "I need you AND I need space" out loud?</li>
+                                <li>Stage the moment when someone crosses your boundary</li>
+                                <li>Show what repair looks like after a boundary violation</li>
+                                <li>Embody both the pursuer and the withdrawer</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 6: Fashion & Adornment -->
+                    <div class="station-card">
+                        <div class="station-icon">◇</div>
+                        <h3 class="station-title">Fashion & Adornment</h3>
+                        <p class="station-subtitle">Wearing Your Boundaries</p>
+                        <p class="station-description">
+                            Create something wearable that expresses how you want to show up in relationships — what invites connection? What communicates "I need space"?
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Explore:</h4>
+                            <ul>
+                                <li>What do you wear when you feel open to connection?</li>
+                                <li>What do you wear when you need to protect yourself?</li>
+                                <li>Can you create something that communicates both?</li>
+                                <li>Design armor that still allows touch</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Station 7: Open Intuitive -->
+                    <div class="station-card">
+                        <div class="station-icon">✦</div>
+                        <h3 class="station-title">Open Intuitive Studio</h3>
+                        <p class="station-subtitle">Follow Your Creative Impulse</p>
+                        <p class="station-description">
+                            No rules. Combine mediums, follow impulses, trust your creative spirit. Let bridges and boundaries emerge however they want to.
+                        </p>
+                        <div class="station-prompts">
+                            <h4>Permission:</h4>
+                            <ul>
+                                <li>Make a mess</li>
+                                <li>Change directions mid-process</li>
+                                <li>Create something that doesn't "make sense"</li>
+                                <li>Trust that your creative unconscious knows what you need to explore</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Integration -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>
+                    <div class="icon">✦</div>
+                    Integration & Reflection
+                </h2>
+
+                <div class="reflection-prompts">
+                    <h3>Take a moment to reflect:</h3>
+                    <ul>
+                        <li>What did you discover about your relationship with connection and autonomy?</li>
+                        <li>Which station called to you most? Why do you think that is?</li>
+                        <li>Did anything surprise you about what you created or experienced?</li>
+                        <li>What did your body teach you that your mind didn't know?</li>
+                        <li>How has your understanding of boundaries and bridges shifted?</li>
+                        <li>What is one insight you want to carry forward from today?</li>
+                    </ul>
+                </div>
+
+                <div class="quote-box">
+                    "We are born in relationship, we are wounded in relationship, and we can be healed in relationship." — Harville Hendrix
+                </div>
+
+                <div class="meditation-box">
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Closing: Honoring the Paradox</h3>
+                    <p style="color: var(--midnight); line-height: 1.8; margin-bottom: 1rem;">
+                        As we close, take three deep breaths.
+                    </p>
+                    <p style="color: var(--midnight); line-height: 1.8; margin-bottom: 1rem;">
+                        Place one hand on your heart. This is the part of you that longs for connection, that reaches out, that wants to be known.
+                    </p>
+                    <p style="color: var(--midnight); line-height: 1.8; margin-bottom: 1rem;">
+                        Place your other hand on your belly. This is the part of you that knows your sovereignty, that needs space, that honors your separateness.
+                    </p>
+                    <p style="color: var(--midnight); line-height: 1.8; margin-bottom: 1rem;">
+                        Feel both hands. Notice that you can hold both truths at once.
+                    </p>
+                    <p style="color: var(--midnight); line-height: 1.8;">
+                        You are both separate AND connected. You need both closeness AND space. This is not a problem to solve. This is the beautiful, difficult, necessary dance of being human.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Trading Cards -->
+        <div class="page" id="page4">
+            <div class="card">
+                <div class="cards-header">
+                    <h2>
+                        <div class="icon">◆</div>
+                        Expressive Arts Practice Cards
+                    </h2>
+                    <p style="color: var(--slate); margin-top: 1rem; line-height: 1.7;">
+                        These cards represent practices from all our expressive arts groups. Collect them, try them, and discover which resonates with your creative journey.
+                    </p>
+                </div>
+
+                <div class="modality-filter">
+                    <button class="filter-btn active" onclick="filterCards('all')">All Practices</button>
+                    <button class="filter-btn" onclick="filterCards('visual')">Visual Arts</button>
+                    <button class="filter-btn" onclick="filterCards('movement')">Movement</button>
+                    <button class="filter-btn" onclick="filterCards('music')">Music</button>
+                    <button class="filter-btn" onclick="filterCards('writing')">Writing</button>
+                    <button class="filter-btn" onclick="filterCards('drama')">Drama</button>
+                    <button class="filter-btn" onclick="filterCards('fashion')">Fashion</button>
+                    <button class="filter-btn" onclick="filterCards('intuitive')">Open Studio</button>
+                </div>
+
+                <div class="trading-cards-grid" id="cardsContainer">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach(function(page, index) {
+                if (index === pageIndex) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+            
+            pills.forEach(function(pill, index) {
+                if (index === pageIndex) {
+                    pill.classList.add('active');
+                } else {
+                    pill.classList.remove('active');
+                }
+            });
+        }
+
+        // Toggle expand on learning cards
+        function toggleExpand(element) {
+            const content = element.querySelector('.expandable-content');
+            const indicator = element.querySelector('.expand-indicator');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                indicator.textContent = '▼ Click to expand';
+            } else {
+                content.classList.add('expanded');
+                indicator.textContent = '▲ Click to collapse';
+            }
+        }
+
+        // Trading Cards Data
+        const practiceCards = [
+            // COMMON CARDS (Beginner-Friendly)
+            {
+                id: 1,
+                title: 'Emotion Color Splash',
+                modality: 'visual',
+                rarity: 'common',
+                symbol: '◎',
+                description: 'Choose an emotion and express it using only colors and shapes. No recognizable objects.',
+                practice: 'Pick 3-5 colors that feel like your current emotional state. Fill the page with spontaneous marks, blobs, and shapes. Notice what wants to emerge.',
+                difficulty: 2,
+                time: '10 min'
+            },
+            {
+                id: 2,
+                title: 'Shake It Out',
+                modality: 'movement',
+                rarity: 'common',
+                symbol: '⟡',
+                description: 'Release tension through full-body shaking and wiggling. Let everything be loose.',
+                practice: 'Start by shaking your hands, then add arms, shoulders, hips, legs. Make sounds if they want to come. Shake for 2-3 minutes, then notice the stillness after.',
+                difficulty: 1,
+                time: '5 min'
+            },
+            {
+                id: 3,
+                title: 'Gratitude List Song',
+                modality: 'music',
+                rarity: 'common',
+                symbol: '◈',
+                description: 'Turn your gratitude list into a simple melody or chant.',
+                practice: 'Write 5 things you\'re grateful for. Speak them rhythmically, then add a simple tune. Repeat as a mantra.',
+                difficulty: 1,
+                time: '10 min'
+            },
+            {
+                id: 4,
+                title: 'Three Beautiful Things',
+                modality: 'writing',
+                rarity: 'common',
+                symbol: '⬢',
+                description: 'Write about three small beautiful things from your day.',
+                practice: 'Not big moments, but tiny glimmers: light through a window, the texture of your coffee mug, a kind word. Write sensory details.',
+                difficulty: 1,
+                time: '10 min'
+            },
+            {
+                id: 5,
+                title: 'Walk Like...',
+                modality: 'drama',
+                rarity: 'common',
+                symbol: '△',
+                description: 'Walk around the room as different characters or emotions.',
+                practice: 'Walk like you\'re confident. Walk like you\'re scared. Walk like you\'re curious. Notice how your body changes.',
+                difficulty: 2,
+                time: '10 min'
+            },
+            {
+                id: 6,
+                title: 'Comfort Object',
+                modality: 'fashion',
+                rarity: 'common',
+                symbol: '◇',
+                description: 'Choose one item to wear that brings you comfort and safety.',
+                practice: 'A soft scarf, a favorite color, a piece of jewelry. Notice how it affects your nervous system.',
+                difficulty: 1,
+                time: '5 min'
+            },
+            {
+                id: 7,
+                title: 'Glimmer Collage',
+                modality: 'visual',
+                rarity: 'common',
+                symbol: '○',
+                description: 'Create a collage of images and words that represent moments of safety and joy.',
+                practice: 'Gather magazines, printed images, or draw your own. Arrange them to show your personal glimmers.',
+                difficulty: 2,
+                time: '20 min'
+            },
+            {
+                id: 8,
+                title: 'Breathing Sculpture',
+                modality: 'movement',
+                rarity: 'common',
+                symbol: '◈',
+                description: 'Let your body become a living sculpture that expands and contracts with breath.',
+                practice: 'Start small and curled. Inhale and expand into a bigger shape. Exhale and return. Let breath lead.',
+                difficulty: 1,
+                time: '5 min'
+            },
+
+            // RARE CARDS (Intermediate)
+            {
+                id: 9,
+                title: 'Inner Critic Portrait',
+                modality: 'visual',
+                rarity: 'rare',
+                symbol: '●',
+                description: 'Draw or paint your inner critic as a character. Give them a face, a body, a costume.',
+                practice: 'What do they look like? What are they wearing? Are they scary or actually kind of sad? Creating distance through imagery.',
+                difficulty: 5,
+                time: '30 min'
+            },
+            {
+                id: 10,
+                title: 'Bilateral Timeline Dance',
+                modality: 'movement',
+                rarity: 'rare',
+                symbol: '⬡',
+                description: 'Create a movement sequence that honors your past, present, and future selves.',
+                practice: 'Move like your past self. Pause. Move like your present self. Pause. Move like your future self. Feel the continuity.',
+                difficulty: 6,
+                time: '20 min'
+            },
+            {
+                id: 11,
+                title: 'Emotion Soundscape',
+                modality: 'music',
+                rarity: 'rare',
+                symbol: '◇',
+                description: 'Layer multiple sounds to represent the complexity of a difficult emotion.',
+                practice: 'Use voice, instruments, or found sounds. Build layers. What does anxiety sound like with hope underneath? Anger with grief?',
+                difficulty: 5,
+                time: '25 min'
+            },
+            {
+                id: 12,
+                title: 'Parts Dialog',
+                modality: 'writing',
+                rarity: 'rare',
+                symbol: '⬣',
+                description: 'Write a conversation between two conflicting parts of yourself.',
+                practice: 'Let your inner critic speak. Let your compassionate self respond. Go back and forth. Let it get real.',
+                difficulty: 6,
+                time: '30 min'
+            },
+            {
+                id: 13,
+                title: 'Empty Chair Work',
+                modality: 'drama',
+                rarity: 'rare',
+                symbol: '▽',
+                description: 'Speak to an empty chair as if someone important is sitting there.',
+                practice: 'Say what you need to say. Then switch chairs and respond as them. This is powerful grief, repair, and closure work.',
+                difficulty: 7,
+                time: '30 min'
+            },
+            {
+                id: 14,
+                title: 'Boundary Garment',
+                modality: 'fashion',
+                rarity: 'rare',
+                symbol: '◆',
+                description: 'Create or imagine clothing that expresses your boundaries visually.',
+                practice: 'What would boundary-wear look like? Spikes? Soft but firm fabric? Design it, draw it, or assemble it from what you have.',
+                difficulty: 5,
+                time: '30 min'
+            },
+            {
+                id: 15,
+                title: 'Zest Landscape',
+                modality: 'visual',
+                rarity: 'rare',
+                symbol: '◉',
+                description: 'Paint or draw the landscape of creative aliveness vs. zestless disconnection.',
+                practice: 'What terrain represents vitality? What represents depletion? Show both and the path between.',
+                difficulty: 6,
+                time: '40 min'
+            },
+            {
+                id: 16,
+                title: 'Embodying Archetypes',
+                modality: 'movement',
+                rarity: 'rare',
+                symbol: '⬢',
+                description: 'Physically embody different archetypes: Warrior, Healer, Child, Sage.',
+                practice: 'How does each archetype stand? Move? Breathe? Discover their gifts through embodiment.',
+                difficulty: 6,
+                time: '25 min'
+            },
+
+            // LEGENDARY CARDS (Advanced/Deep)
+            {
+                id: 17,
+                title: 'Exile Retrieval Story',
+                modality: 'writing',
+                rarity: 'legendary',
+                symbol: '◉',
+                description: 'Write the story of a younger part of you that was hurt and exiled. Visit them with compassion.',
+                practice: 'IFS-inspired deep work. Who is the exile? What happened? How old were they? Write to them now from your adult Self.',
+                difficulty: 9,
+                time: '60 min'
+            },
+            {
+                id: 18,
+                title: 'Authentic Movement',
+                modality: 'movement',
+                rarity: 'legendary',
+                symbol: '◈',
+                description: 'Close your eyes and move from pure internal impulse. Have a witness hold space.',
+                practice: 'This is advanced somatic work. Move without thinking. Let the unconscious lead. Process afterward.',
+                difficulty: 10,
+                time: '45 min'
+            },
+            {
+                id: 19,
+                title: 'Grief Opera',
+                modality: 'music',
+                rarity: 'legendary',
+                symbol: '⬡',
+                description: 'Compose or improvise a musical piece that fully expresses grief.',
+                practice: 'Use voice, instruments, or both. Let grief be LOUD. Let it wail. Let it whisper. Give it full expression.',
+                difficulty: 9,
+                time: '45 min'
+            },
+            {
+                id: 20,
+                title: 'Transformation Monologue',
+                modality: 'drama',
+                rarity: 'legendary',
+                symbol: '▲',
+                description: 'Perform a monologue as your future self looking back at this moment.',
+                practice: 'Who are you in 5 years? What do you want to tell your present self? Embody that future wisdom NOW.',
+                difficulty: 8,
+                time: '30 min'
+            },
+            {
+                id: 21,
+                title: 'Self-Portrait Series',
+                modality: 'visual',
+                rarity: 'legendary',
+                symbol: '◎',
+                description: 'Create 5-7 self-portraits showing different emotional states or parts.',
+                practice: 'Extended art-making session. Show your multiplicity. Each portrait is a different you.',
+                difficulty: 9,
+                time: '90 min'
+            },
+            {
+                id: 22,
+                title: 'Shadow Integration Ritual',
+                modality: 'intuitive',
+                rarity: 'legendary',
+                symbol: '✦',
+                description: 'Create a ritual using any modality to integrate a rejected part of yourself.',
+                practice: 'Advanced depth work. Use movement, art, writing, sound — whatever calls. Make space for what you\'ve pushed away.',
+                difficulty: 10,
+                time: '60 min'
+            },
+            {
+                id: 23,
+                title: 'Memoir Fragment: The Turning Point',
+                modality: 'writing',
+                rarity: 'legendary',
+                symbol: '●',
+                description: 'Write the scene of a pivotal moment in your life with full sensory detail.',
+                practice: 'Creative nonfiction. Not just what happened, but textures, smells, the quality of light. Make memory ART.',
+                difficulty: 9,
+                time: '60 min'
+            },
+            {
+                id: 24,
+                title: 'Sacred Adornment',
+                modality: 'fashion',
+                rarity: 'legendary',
+                symbol: '◇',
+                description: 'Create ceremonial wear that honors a transition, loss, or becoming.',
+                practice: 'This is ritual fashion. Make something you would wear to mark a sacred threshold.',
+                difficulty: 8,
+                time: '90 min'
+            },
+
+            // More COMMON cards to round out
+            {
+                id: 25,
+                title: 'Doodle Meditation',
+                modality: 'visual',
+                rarity: 'common',
+                symbol: '◇',
+                description: 'Doodle without thinking while listening to music or sitting in silence.',
+                practice: 'Let your hand move freely. Circles, lines, shapes. This is active meditation.',
+                difficulty: 1,
+                time: '15 min'
+            },
+            {
+                id: 26,
+                title: 'Playlist for Healing',
+                modality: 'music',
+                rarity: 'common',
+                symbol: '◆',
+                description: 'Curate a playlist that supports your emotional regulation.',
+                practice: 'Choose songs that help you feel grounded, safe, or gently held. Build your own sonic toolkit.',
+                difficulty: 2,
+                time: '20 min'
+            },
+            {
+                id: 27,
+                title: 'Free Write: Stream of Consciousness',
+                modality: 'writing',
+                rarity: 'common',
+                symbol: '◈',
+                description: 'Write continuously for 10 minutes without stopping or editing.',
+                practice: 'Let thoughts spill onto the page. Grammar doesn\'t matter. Just keep the pen moving.',
+                difficulty: 2,
+                time: '10 min'
+            },
+            {
+                id: 28,
+                title: 'Morning Pages',
+                modality: 'writing',
+                rarity: 'common',
+                symbol: '⬡',
+                description: 'Write three pages of longhand stream-of-consciousness writing first thing in the morning.',
+                practice: 'Julia Cameron\'s classic practice. Brain dump. Complaints, dreams, ideas — all of it.',
+                difficulty: 2,
+                time: '20 min'
+            },
+            {
+                id: 29,
+                title: 'Grounding Through Clay',
+                modality: 'visual',
+                rarity: 'common',
+                symbol: '●',
+                description: 'Work with clay or playdough. Knead, squeeze, shape. Focus on sensation.',
+                practice: 'This is somatic art. The process is regulation. What you make doesn\'t matter.',
+                difficulty: 1,
+                time: '15 min'
+            },
+            {
+                id: 30,
+                title: 'Nature Sound Recording',
+                modality: 'music',
+                rarity: 'common',
+                symbol: '○',
+                description: 'Record sounds from nature and create a personal soundscape.',
+                practice: 'Birds, wind, water, leaves. Collect sounds that feel nourishing. Play them back when you need grounding.',
+                difficulty: 2,
+                time: '30 min'
+            },
+
+            // More RARE cards
+            {
+                id: 31,
+                title: 'Attachment Style Dance',
+                modality: 'movement',
+                rarity: 'rare',
+                symbol: '◇',
+                description: 'Embody anxious, avoidant, and secure attachment through movement.',
+                practice: 'How does anxious attachment move? (Reaching, chasing) Avoidant? (Retreating, protecting) Secure? (Grounded, open)',
+                difficulty: 7,
+                time: '25 min'
+            },
+            {
+                id: 32,
+                title: 'Compassion Portrait',
+                modality: 'visual',
+                rarity: 'rare',
+                symbol: '◆',
+                description: 'Draw your compassionate self. What do they look like? How do they hold you?',
+                practice: 'This is your internal secure attachment figure. Make them visible. Give them form.',
+                difficulty: 6,
+                time: '40 min'
+            },
+            {
+                id: 33,
+                title: 'Recovery Victory Poem',
+                modality: 'writing',
+                rarity: 'rare',
+                symbol: '◉',
+                description: 'Write a poem celebrating a recovery win, no matter how small.',
+                practice: 'Format doesn\'t matter. Celebrate choosing yourself. Celebrate showing up. Make it an ode.',
+                difficulty: 5,
+                time: '25 min'
+            },
+            {
+                id: 34,
+                title: 'Window of Tolerance Map',
+                modality: 'visual',
+                rarity: 'rare',
+                symbol: '⬢',
+                description: 'Draw your nervous system states: hyperarousal, window of tolerance, hypoarousal.',
+                practice: 'Polyvagal art. What colors represent each state? Where do you spend most of your time?',
+                difficulty: 6,
+                time: '30 min'
+            },
+            {
+                id: 35,
+                title: 'Somatic Storytelling',
+                modality: 'drama',
+                rarity: 'rare',
+                symbol: '▲',
+                description: 'Tell a story using only your body, no words.',
+                practice: 'Choose a moment. Show it through movement and gesture. Let the body speak.',
+                difficulty: 7,
+                time: '20 min'
+            },
+            {
+                id: 36,
+                title: 'Character Strength Costume',
+                modality: 'fashion',
+                rarity: 'rare',
+                symbol: '⬡',
+                description: 'Dress to embody your top VIA character strength.',
+                practice: 'If your strength is creativity, what do you wear? Kindness? Bravery? Dress the archetype.',
+                difficulty: 5,
+                time: '30 min'
+            },
+
+            // More LEGENDARY cards
+            {
+                id: 37,
+                title: 'Bodhisattva Vow Art',
+                modality: 'visual',
+                rarity: 'legendary',
+                symbol: '✧',
+                description: 'Create visual art expressing your commitment to liberation of all beings.',
+                practice: 'Buddhist-inspired. What does compassion look like? How do you paint the wish for universal freedom?',
+                difficulty: 9,
+                time: '90 min'
+            },
+            {
+                id: 38,
+                title: 'Full Authentic Expression',
+                modality: 'intuitive',
+                rarity: 'legendary',
+                symbol: '◈',
+                description: 'Combine all modalities to express something that cannot be said in words alone.',
+                practice: 'Move, paint, sound, write, wear, embody. Use everything. This is total creative freedom.',
+                difficulty: 10,
+                time: '120 min'
+            },
+            {
+                id: 39,
+                title: 'Tender & Fierce Integration',
+                modality: 'movement',
+                rarity: 'legendary',
+                symbol: '⬣',
+                description: 'Choreograph a movement piece showing both your tenderness and your fierce protection.',
+                practice: 'Advanced embodiment. Show the lion and the lamb in one body. Neither is wrong.',
+                difficulty: 9,
+                time: '45 min'
+            },
+            {
+                id: 40,
+                title: 'Threshold Ceremony',
+                modality: 'intuitive',
+                rarity: 'legendary',
+                symbol: '⟡',
+                description: 'Create a multi-modal ceremony marking a significant life transition.',
+                practice: 'This is ritual art-making. Honor the ending, the liminal space, the beginning. Use all tools.',
+                difficulty: 10,
+                time: '120 min'
+            }
+        ];
+
+        // Generate cards
+        function generateCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+
+            practiceCards.forEach(function(card) {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'trading-card ' + card.rarity;
+                cardElement.setAttribute('data-modality', card.modality);
+
+                cardElement.innerHTML = 
+                    '<div class="card-rarity ' + card.rarity + '">' + card.rarity.toUpperCase() + '</div>' +
+                    '<div class="card-symbol">' + card.symbol + '</div>' +
+                    '<div class="card-title">' + card.title + '</div>' +
+                    '<div class="card-modality">' + getModalityName(card.modality) + '</div>' +
+                    '<div class="card-description">' + card.description + '</div>' +
+                    '<div class="card-practice">' + card.practice + '</div>' +
+                    '<div class="card-stats">' +
+                        '<div class="stat">' +
+                            '<div class="stat-label">Depth</div>' +
+                            '<div class="stat-value">' + card.difficulty + '/10</div>' +
+                        '</div>' +
+                        '<div class="stat">' +
+                            '<div class="stat-label">Time</div>' +
+                            '<div class="stat-value">' + card.time + '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                container.appendChild(cardElement);
+            });
+        }
+
+        function getModalityName(modality) {
+            const names = {
+                'visual': 'Visual Arts',
+                'movement': 'Movement & Dance',
+                'music': 'Music & Sound',
+                'writing': 'Writing',
+                'drama': 'Drama & Performance',
+                'fashion': 'Fashion & Adornment',
+                'intuitive': 'Open Intuitive Studio'
+            };
+            return names[modality] || modality;
+        }
+
+        // Filter cards
+        function filterCards(modality) {
+            const cards = document.querySelectorAll('.trading-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            cards.forEach(function(card) {
+                if (modality === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.getAttribute('data-modality') === modality) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        window.addEventListener('load', function() {
+            generateCards();
+        });
+    </script>
+</body>
+</html>
